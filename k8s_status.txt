@@ -1,0 +1,7 @@
+=== KUBERNETES PODS ===
+NAME                                     READY   STATUS             RESTARTS         AGE
+backend-deployment-79f45985bc-r4hqj      0/1     CrashLoopBackOff   44 (4m22s ago)   3h34m
+frontend-deployment-695cb87989-v98mq     1/1     Running            3 (44m ago)      3h48m
+grafana-deployment-6f57c5879f-cghqn      1/1     Running            1 (44m ago)      3h24m
+mysql-deployment-58dffffd69-kwf6p        1/1     Running            31 (44m ago)     3h48m
+prometheus-deployment-6579f557d7-b2th9   1/1     Running            1 (44m ago)      3h47m

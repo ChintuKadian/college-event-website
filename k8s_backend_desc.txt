@@ -1,0 +1,43 @@
+Name:                   backend-deployment
+Namespace:              default
+CreationTimestamp:      Sat, 04 Jul 2026 11:15:43 +0530
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=backend
+Replicas:               1 desired | 1 updated | 1 total | 0 available | 1 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=backend
+  Containers:
+   backend:
+    Image:      college-event-website-backend:latest
+    Port:       8080/TCP (api)
+    Host Port:  0/TCP (api)
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      250m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/actuator/health delay=45s timeout=1s period=15s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health delay=45s timeout=1s period=15s #success=1 #failure=3
+    Environment:
+      DB_HOST:      <set to the key 'DB_HOST' of config map 'backend-configmap'>  Optional: false
+      DB_PORT:      <set to the key 'DB_PORT' of config map 'backend-configmap'>  Optional: false
+      DB_NAME:      <set to the key 'DB_NAME' of config map 'backend-configmap'>  Optional: false
+      DB_USER:      <set to the key 'DB_USER' of config map 'backend-configmap'>  Optional: false
+      DB_PASSWORD:  <set to the key 'DB_PASSWORD' in secret 'db-secret'>          Optional: false
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Progressing    True    NewReplicaSetAvailable
+  Available      False   MinimumReplicasUnavailable
+OldReplicaSets:  <none>
+NewReplicaSet:   backend-deployment-79f45985bc (1/1 replicas created)
+Events:          <none>

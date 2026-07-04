@@ -1,0 +1,7 @@
+=== KUBERNETES DEPLOYMENTS ===
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+backend-deployment      0/1     1            0           3h49m
+frontend-deployment     1/1     1            1           3h49m
+grafana-deployment      1/1     1            1           3h47m
+mysql-deployment        1/1     1            1           3h49m
+prometheus-deployment   1/1     1            1           3h47m
