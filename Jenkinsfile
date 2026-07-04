@@ -5,6 +5,8 @@ pipeline {
         BACKEND_IMAGE  = 'college-event-website-backend:latest'
         FRONTEND_IMAGE = 'college-event-website-frontend:latest'
         K8S_DIR        = 'k8s'
+        // Point Jenkins system account to your user's kubernetes config file
+        KUBECONFIG     = 'C:/Users/chint/.kube/config'
     }
 
     stages {
