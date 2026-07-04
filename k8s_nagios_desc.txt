@@ -1,0 +1,69 @@
+Name:             nagios-deployment-759b95ff55-xv5s8
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             docker-desktop/192.168.65.3
+Start Time:       Sat, 04 Jul 2026 15:30:54 +0530
+Labels:           app=nagios
+                  pod-template-hash=759b95ff55
+Annotations:      <none>
+Status:           Pending
+IP:               10.1.0.29
+IPs:
+  IP:           10.1.0.29
+Controlled By:  ReplicaSet/nagios-deployment-759b95ff55
+Containers:
+  nagios:
+    Container ID:   
+    Image:          jasonrivers/nagios:latest
+    Image ID:       
+    Port:           80/TCP (web)
+    Host Port:      0/TCP (web)
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      NAGIOSADMIN_USER:  nagiosadmin
+      NAGIOSADMIN_PASS:  admin
+      NAGIOS_TIMEZONE:   UTC
+    Mounts:
+      /opt/nagios/etc/conf.d/nagios-services.cfg from nagios-config-volume (rw,path="nagios-services.cfg")
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-q2s4v (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  nagios-config-volume:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      nagios-config
+    Optional:  false
+  kube-api-access-q2s4v:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                   From               Message
+  ----     ------     ----                  ----               -------
+  Normal   Scheduled  14m                   default-scheduler  Successfully assigned default/nagios-deployment-759b95ff55-xv5s8 to docker-desktop
+  Normal   Pulling    9m21s (x5 over 14m)   kubelet            spec.containers{nagios}: Pulling image "jasonrivers/nagios:latest"
+  Warning  Failed     9m21s (x5 over 12m)   kubelet            spec.containers{nagios}: Failed to pull image "jasonrivers/nagios:latest": Error response from daemon: failed to resolve reference "docker.io/jasonrivers/nagios:latest": failed to do request: Head "https://registry-1.docker.io/v2/jasonrivers/nagios/manifests/latest": dialing registry-1.docker.io:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: no such host
+  Warning  Failed     9m21s (x5 over 12m)   kubelet            spec.containers{nagios}: Error: ErrImagePull
+  Normal   BackOff    4m12s (x33 over 12m)  kubelet            spec.containers{nagios}: Back-off pulling image "jasonrivers/nagios:latest"
+  Warning  Failed     2m24s (x41 over 12m)  kubelet            spec.containers{nagios}: Error: ImagePullBackOff

@@ -11,6 +11,7 @@ data:
         host_name               mysql-service
         alias                   MySQL Database
         address                 mysql-service
+        check_command           check_tcp!3306
         max_check_attempts      5
         check_period            24x7
         notification_interval   30
@@ -22,6 +23,7 @@ data:
         host_name               backend-service
         alias                   Spring Boot Backend API
         address                 backend-service
+        check_command           check_tcp!8080
         max_check_attempts      5
         check_period            24x7
         notification_interval   30
@@ -33,6 +35,7 @@ data:
         host_name               frontend-service
         alias                   Frontend Web Nginx
         address                 frontend-service
+        check_command           check_tcp!80
         max_check_attempts      5
         check_period            24x7
         notification_interval   30

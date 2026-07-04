@@ -1,0 +1,1 @@
+Command 'kubectl logs nagios-deployment-759b95ff55-xv5s8 --tail=100' returned non-zero exit status 1.
