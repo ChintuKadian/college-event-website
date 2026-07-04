@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: graphite-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: graphite
+  template:
+    metadata:
+      labels:
+        app: graphite
+    spec:
+      containers:
+        - name: graphite
+          image: graphiteapp/graphite-statsd:latest
+          ports:
+            - containerPort: 80
+              name: web
+            - containerPort: 2003
+              name: carbon
+            - containerPort: 8125
+              name: statsd
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: graphite-service
+  namespace: default
+spec:
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30082
+      name: web
+    - port: 2003
+      targetPort: 2003
+      name: carbon
+  selector:
+    app: graphite
+  type: NodePort

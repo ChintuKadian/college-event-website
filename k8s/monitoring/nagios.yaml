@@ -1,0 +1,121 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nagios-config
+  namespace: default
+data:
+  nagios-services.cfg: |
+    # Hosts Definitions
+    define host {
+        use                     generic-host
+        host_name               mysql-service
+        alias                   MySQL Database
+        address                 mysql-service
+        max_check_attempts      5
+        check_period            24x7
+        notification_interval   30
+        notification_period     24x7
+    }
+
+    define host {
+        use                     generic-host
+        host_name               backend-service
+        alias                   Spring Boot Backend API
+        address                 backend-service
+        max_check_attempts      5
+        check_period            24x7
+        notification_interval   30
+        notification_period     24x7
+    }
+
+    define host {
+        use                     generic-host
+        host_name               frontend-service
+        alias                   Frontend Web Nginx
+        address                 frontend-service
+        max_check_attempts      5
+        check_period            24x7
+        notification_interval   30
+        notification_period     24x7
+    }
+
+    # Services Definitions
+    define service {
+        use                     generic-service
+        host_name               mysql-service
+        service_description     MySQL Database Port
+        check_command           check_tcp!3306
+    }
+
+    define service {
+        use                     generic-service
+        host_name               backend-service
+        service_description     Backend HTTP Health Actuator
+        check_command           check_http!-p 8080 -u /actuator/health
+    }
+
+    define service {
+        use                     generic-service
+        host_name               frontend-service
+        service_description     Frontend HTTP Page
+        check_command           check_http!-p 80 -u /
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nagios-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nagios
+  template:
+    metadata:
+      labels:
+        app: nagios
+    spec:
+      containers:
+        - name: nagios
+          image: jasonrivers/nagios:latest
+          ports:
+            - containerPort: 80
+              name: web
+          env:
+            - name: NAGIOSADMIN_USER
+              value: "nagiosadmin"
+            - name: NAGIOSADMIN_PASS
+              value: "admin"
+            - name: NAGIOS_TIMEZONE
+              value: "UTC"
+          volumeMounts:
+            - name: nagios-config-volume
+              mountPath: /opt/nagios/etc/conf.d/nagios-services.cfg
+              subPath: nagios-services.cfg
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+      volumes:
+        - name: nagios-config-volume
+          configMap:
+            name: nagios-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nagios-service
+  namespace: default
+spec:
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30085
+      name: web
+  selector:
+    app: nagios
+  type: NodePort
